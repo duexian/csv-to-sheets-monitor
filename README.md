@@ -101,6 +101,25 @@ python -m pytest -q
 
 Las pruebas no usan internet ni modifican tus hojas: la API de Google se simula. Cubren reglas, lectura de CSV (BOM, emojis, cp1252, `;`, celdas con saltos de línea), subida por lotes, ampliación de la cuadrícula, reintentos, sesión caducada, notificaciones, instancia única y una descarga simulada de Chrome de principio a fin.
 
+## 🛡️ Qué archivos se suben (y cuáles nunca)
+
+* Solo se suben **descargas nuevas**: archivos creados o modificados después de arrancar el monitor. Los CSV que ya estaban en Descargas no se suben solos, aunque Windows (antivirus, indexador, vista previa) los lea.
+* Un mismo contenido **nunca se sube dos veces**: se compara una huella del archivo, no la fecha.
+* **Nunca se sube un CSV más antiguo** que otro de la misma regla presente en la carpeta. Como cada CSV reemplaza la hoja entera, uno viejo no puede pisar datos nuevos.
+* Para subir a propósito un archivo antiguo: usa `--archivo RUTA` o, en la bandeja, **Sincronizar un archivo…**.
+
+## 🌐 Red bloqueada y archivos pendientes
+
+Algunas redes filtran a ratos los servidores de Google. El síntoma habitual es el error `CERTIFICATE_VERIFY_FAILED`. El monitor:
+
+* **renueva la sesión por adelantado**, en cuanto la red lo permite, para no depender de ese servicio justo al llegar un CSV;
+* si aun así falla, reintenta varias veces;
+* después deja el archivo en `logs/pendientes.json` (uno por regla, el más reciente) y lo reintenta solo cada 3 minutos, también tras reiniciar;
+* avisa una sola vez, y otra cuando por fin se sube;
+* nunca desactiva la verificación SSL.
+
+`--verificar` muestra si la red está bloqueando a Google en ese momento. Si ocurre a menudo, pide al administrador de la red que permita esos servidores.
+
 ## 🩺 Solución de problemas
 
 1. Abre `logs/monitor.log` (o usa **Ver registro** en la notificación o en la bandeja).
