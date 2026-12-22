@@ -23,8 +23,8 @@ def test_rule_option_parsed_default_true():
     assert by["A"].mover_a_procesados is True and by["B"].mover_a_procesados is False
 
 
-def test_real_rules_enable_it():
-    assert all(r.mover_a_procesados for r in m.RulesStore(Path(m.SCRIPT_DIR) / "rules.yaml").get())
+def test_example_rules_enable_it():
+    assert all(r.mover_a_procesados for r in m.RulesStore(Path(m.SCRIPT_DIR) / "rules.example.yaml").get())
 
 
 def test_moved_after_successful_upload(processor, config, api):

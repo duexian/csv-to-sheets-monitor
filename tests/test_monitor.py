@@ -173,7 +173,8 @@ class TestRules:
             m.parse_rules(data)
 
     def test_real_rules_file_is_valid(self):
-        rules = m.RulesStore(ROOT / "rules.yaml").get()
+        path = ROOT / "rules.yaml"  # local, no está en git
+        rules = m.RulesStore(path if path.exists() else ROOT / "rules.example.yaml").get()
         assert {r.prefijo for r in rules} >= {"Enrolled", "Participantes"}
 
     def test_match_case_insensitive_and_most_specific(self, config):

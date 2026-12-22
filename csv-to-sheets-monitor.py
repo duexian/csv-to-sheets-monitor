@@ -153,8 +153,8 @@ def _error_chain(err: BaseException):
 def is_network_block(err: BaseException) -> bool:
     """True si la red interceptó la conexión a Google.
 
-    Algunos filtros web o DNS responden a ratos con
-    su "página de bloqueo" para el servicio de Google (el que renueva la
+    Algunos filtros web o DNS responden a ratos con su propia "página de bloqueo"
+    en lugar del servidor de Google (por ejemplo, el servicio que renueva la
     sesión cada hora), con un certificado autofirmado → CERTIFICATE_VERIFY_FAILED.
     Nunca se desactiva la verificación SSL: se reintenta hasta que la red deja pasar.
     """
@@ -853,8 +853,8 @@ class GoogleSheetsService:
         """Renueva la sesión por adelantado (se llama cada minuto en segundo plano).
 
         El acceso de Google dura 1 hora. Renovarlo antes de que caduque, en cuanto la
-        red lo permita, evita depender del servicio de Google (que la red
-        bloquea a ratos) justo cuando llega un CSV. Devuelve True si queda vigente.
+        red lo permita, evita depender del servicio de acceso de Google (que
+        algunas redes bloquean a ratos) justo cuando llega un CSV. Devuelve True si queda vigente.
         """
         with self._lock:
             creds = self._creds

@@ -23,3 +23,6 @@ logs/
 .pytest_cache/
 .idea/
 .venv/
+
+# Reglas locales con los IDs reales de los libros
+/rules.yaml

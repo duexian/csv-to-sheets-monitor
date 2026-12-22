@@ -24,7 +24,8 @@
 ```
 enrolled/
 ├── csv-to-sheets-monitor.py   # Script principal
-├── rules.yaml                 # Reglas prefijo → libro/pestaña
+├── rules.example.yaml         # Plantilla de reglas
+├── rules.yaml                 # (tuyo, ignorado por git) Reglas prefijo → libro/pestaña
 ├── requirements.txt
 ├── assets/icon.png            # Icono de notificaciones y bandeja
 ├── tests/test_monitor.py      # Pruebas automatizadas (pytest)
@@ -50,6 +51,8 @@ Instálalo con el **mismo Python** que use el acceso directo de inicio (por ejem
 > 💡 Si tu pantalla de consentimiento OAuth está en modo **"Prueba"**, Google hace caducar la sesión cada 7 días. El monitor te pedirá iniciar sesión de nuevo de forma automática. Para evitarlo, publica la app ("En producción").
 
 ## ⚙️ rules.yaml
+
+Copia `rules.example.yaml` como `rules.yaml` y pon los IDs de tus libros. `rules.yaml` no se sube a git.
 
 ```yaml
 Enrolled:                       # archivos que empiezan por "Enrolled" (sin distinguir mayúsculas)

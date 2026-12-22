@@ -1,3 +1,4 @@
+# Copia este archivo como rules.yaml y pon los IDs (o URL) de tus libros.
 Enrolled:
   spreadsheet_id: "ID_O_URL_DE_TU_LIBRO"
   nombre_hoja: "Enrolled"
